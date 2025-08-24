@@ -1,0 +1,48 @@
+﻿@model IEnumerable<SorveteriaApp.Models.Produto>
+@{
+    var clienteNome = Context.Session.GetString("ClienteNome");
+}
+
+<h2>Cardápio Sorveteria</h2>
+
+<div class="topo">
+    @if (!string.IsNullOrEmpty(clienteNome))
+    {
+        <p>
+            Olá, <strong>@clienteNome</strong> |
+            <a asp-controller="Cart" asp-action="Checkout">Carrinho</a> |
+            <a asp-controller="Account" asp-action="Logout">Sair</a>
+        </p>
+    }
+    else
+    {
+        <p>
+            <a asp-controller="Account" asp-action="Login">Login</a> |
+            <a asp-controller="Account" asp-action="Register">Cadastrar</a>
+        </p>
+    }
+</div>
+
+<div class="cardapio-container">
+    @foreach (var produto in Model)
+    {
+        <div class="produto-card">
+            <h3>@produto.Nome</h3>
+            <p class="descricao">@produto.Descricao</p>
+            <p class="preco">R$ @produto.Preco</p>
+
+            @if (!string.IsNullOrEmpty(clienteNome))
+            {
+                <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                    <input type="hidden" name="produtoId" value="@produto.Id" />
+                    <input type="number" name="quantidade" value="1" min="1" class="quantidade-input"/>
+                    <button type="submit" class="btn-adicionar">Adicionar ao Carrinho</button>
+                </form>
+            }
+            else
+            {
+                <p><em>Faça login para comprar</em></p>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,14 @@
+@model IEnumerable<SorveteriaApp.Models.Produto>
+
+<h2>Cardápio Sorveteria</h2>
+
+<div>
+    @foreach (var item in Model)
+    {
+        <div style="margin:10px; border:1px solid #ccc; padding:10px;">
+            <h3>@item.Nome</h3>
+            <p>@item.Descricao</p>
+            <strong>Preço: R$ @item.Preco</strong>
+        </div>
+    }
+</div>

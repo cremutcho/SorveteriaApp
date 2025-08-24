@@ -1,0 +1,22 @@
+@model List<SorveteriaApp.Models.CartItem>
+<h2>Carrinho</h2>
+<table border="1" cellpadding="5">
+    <thead>
+        <tr><th>Produto</th><th>Preço</th><th>Quantidade</th><th>Subtotal</th></tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model)
+        {
+            <tr>
+                <td>@item.Nome</td>
+                <td>@item.Preco</td>
+                <td>@item.Quantidade</td>
+                <td>@item.SubTotal</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<h3>Total: @ViewBag.Total</h3>
+<form method="post" asp-action="ConfirmCheckout">
+    <button type="submit">Finalizar Compra</button>
+</form>
